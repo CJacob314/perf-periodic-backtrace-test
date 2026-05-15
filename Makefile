@@ -5,7 +5,7 @@ script: perf.data
 	perf script -i $<
 
 perf.data: segfault
-	perf record -e cycles -c 150 --call-graph=dwarf -o $@ -- ./segfault || true
+	perf record -e cycles -c 150 --call-graph=lbr -o $@ -- ./segfault || true
 
 .PHONY:
 clean:

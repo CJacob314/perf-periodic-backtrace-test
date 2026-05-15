@@ -1,4 +1,8 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #include <stdint.h>
+#include <pthread.h>
 
 volatile char* null_ptr;
 
@@ -15,6 +19,23 @@ __attribute__((noipa)) static void f1(void) {
 	f2();
 }
 
-int main(void) {
+void* thread_func(void* arg) {
 	f1();
+
+	return NULL;
+}
+
+int main(void) {
+	pthread_t tid;
+	int ret = pthread_create(&tid, NULL, thread_func, NULL);
+	if (ret) {
+		fprintf(stderr, "%s: %s\n", "pthread_create", strerror(ret));
+		return EXIT_FAILURE;
+	}
+
+	ret = pthread_join(tid, NULL);
+	if (ret) {
+		fprintf(stderr, "%s: %s\n", "pthread_join", strerror(ret));
+		return EXIT_FAILURE;
+	}
 }
